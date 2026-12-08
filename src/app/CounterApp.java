@@ -11,12 +11,14 @@ import java.awt.event.ActionListener;
 Główna klasa aplikacji okienkowej obsługującej różne typy liczników.
 
 Aplikacja umożliwia zwiększanie i resetowanie wartości licznika,
-wybór jego rodzaju oraz obserwowanie zmian za pomocą etykiety
-i paska postępu.
+wybór jego rodzaju oraz wyświetlanie aktualnej wartości
+za pomocą etykiety i paska postępu.
 
-Klasa implementuje interfejsy ActionListener oraz CounterListener,
-dzięki czemu reaguje na zdarzenia interfejsu użytkownika
-i zmiany wartości liczników.
+Klasa implementuje interfejs ActionListener z biblioteki Java,
+aby obsługiwać zdarzenia generowane przez przyciski.
+Implementuje również własny interfejs CounterListener,
+dzięki któremu odbiera powiadomienia o zmianach wartości liczników
+i aktualizuje interfejs graficzny.
 */
 
 public class CounterApp implements ActionListener, CounterListener {
@@ -88,8 +90,8 @@ public class CounterApp implements ActionListener, CounterListener {
     }
 
     // Aktualizacja etykiety i paska postępu.
-    private void updateView(Counter counter) {
-        int value = counter.currentValue();
+    private void updateView(Counter selectedCounter) {
+        int value = selectedCounter.currentValue();
         label.setText(Integer.toString(value));
         progressBar.setValue(value);
         frame.pack();

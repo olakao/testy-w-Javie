@@ -5,13 +5,23 @@ import java.util.List;
 
 abstract class AbstractCounter implements Counter {
 
-    int counter = 0;
+    int counterValue = 0;
 
     private final List<CounterListener> listeners = new ArrayList<>();
 
     @Override
     public void addListener(CounterListener listener) {
         listeners.add(listener);
+    }
+
+    // Konkretne liczniki definiują sposób zwiększania wartości
+    protected abstract void step();
+
+    // Powiadamia wszystkich zarejestrowanych słuchaczy
+    private void notifyListeners() {
+        for (CounterListener listener : listeners) {
+            listener.counterChanged(this);
+        }
     }
 
     // Metoda szablonowa – określa kolejność wykonywanych operacji
@@ -21,24 +31,14 @@ abstract class AbstractCounter implements Counter {
         notifyListeners();
     }
 
-    // Konkretne liczniki definiują sposób zwiększania wartości
-    protected abstract void step();
-
-    // Powiadamia wszystkich zarejestrowanych słuchaczy
-    protected void notifyListeners() {
-        for (CounterListener listener : listeners) {
-            listener.counterChanged(this);
-        }
-    }
-
     @Override
     public int currentValue() {
-        return counter;
+        return counterValue;
     }
 
     @Override
     public void reset() {
-        counter = 0;
+        counterValue = 0;
         notifyListeners();
     }
 
